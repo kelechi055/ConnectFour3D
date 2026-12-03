@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#be352d">
+  <title>Connect Four — Table for Two</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="game.js"></script>
+  <script defer src="match.js"></script>
+  <script defer src="bot.js"></script>
+  <script defer src="customizer.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead"><a href="./" class="brand">THE CLASSROOM CLUB <span>✳</span></a><span>Class dismissed. Game on.</span></header>
+  <main>
+    <section id="menu" class="menu-scene" aria-labelledby="title">
+      <div class="loose-disc red decor-one" aria-hidden="true"></div>
+      <div class="loose-disc yellow decor-two" aria-hidden="true"></div>
+      <div class="loose-disc red decor-three" aria-hidden="true"></div>
+      <div class="notebook">
+        <div class="binding" aria-hidden="true"></div>
+        <p class="eyebrow">PUT YOUR SCREENS DOWN. SORT OF.</p>
+        <h1 id="title">CONNECT<br><span>FOUR</span><small>with a little depth.</small></h1>
+        <div class="menu-actions">
+          <button id="start" class="paper-button">2 Players <span>LET’S PLAY</span></button>
+          <button id="start-bot" class="paper-button bot-start">1 Player <span>YOU VS BOT</span></button>
+        </div>
+        <label class="round-options" for="match-length"><span>Match length</span>
+          <select id="match-length">
+            <option value="1">Best of 1 · First to 1 win</option>
+            <option value="3">Best of 3 · First to 2 wins</option>
+            <option value="5">Best of 5 · First to 3 wins</option>
+          </select>
+          <small>Draws don’t count. Red starts every round.</small>
+        </label>
+        <label class="bot-options" for="bot-level">Bot difficulty
+          <select id="bot-level"><option value="2">Smart · Win, block, or random</option><option value="1">Easy · Random legal moves</option></select>
+          <small>You play Red. The bot plays Yellow.</small>
+        </label>
+        <button id="customize-chips" class="customize-button">Customize your chips <span>COLORS · ICONS · YOUR PHOTOS</span></button>
+        <p class="note">One keyboard. Two rivals.</p>
+        <span class="paper-footer">7 COLUMNS · 6 ROWS · YOUR NEXT MOVE</span>
+      </div>
+      <div class="table-caption">A little friendly competition.<br><em>Pull up a chair.</em></div>
+    </section>
+
+    <section id="game" class="game-scene" hidden aria-labelledby="game-title">
+      <div class="classroom-room" aria-hidden="true">
+        <div class="classroom-backdrop">
+          <div class="projector-display">
+            <span class="projector-course">CS 482 / THE CLASSROOM CLUB</span>
+            <strong class="projector-title">CONNECT FOUR</strong>
+            <div class="projector-scores"><span class="projector-red">RED <b id="projected-red">0</b></span><span class="projector-vs">VS</span><span class="projector-yellow">YELLOW <b id="projected-yellow">0</b></span></div>
+            <span id="projected-caption" class="projector-caption">TAKE YOUR SEATS. MAKE YOUR MOVE.</span>
+          </div>
+        </div>
+      </div>
+      <div class="room-light" aria-hidden="true"></div>
+      <div class="game-top"><button id="back" class="text-button">Back to table</button><h2 id="game-title">CONNECT FOUR · AFTER CLASS</h2><button id="restart" class="text-button">New match</button></div>
+      <div class="game-content">
+      <div class="play-layout">
+        <aside class="player-card red-player"><span class="player-number">PLAYER 01</span><div class="sample-disc red" aria-hidden="true"></div><h3>Red</h3><p>Gets things started.</p><span id="red-status" class="turn-label">YOUR TURN</span></aside>
+        <div class="board-area">
+          <div class="board-perspective"><div class="board-assembly"><div class="board-shell"><div id="columns" class="column-controls" aria-hidden="true"></div><div id="board" class="board" role="img" tabindex="0" aria-label="Empty Connect Four board" aria-describedby="keyboard-help"></div></div><div class="board-foot" aria-hidden="true"><span class="stand-leg stand-left"></span><span class="stand-leg stand-right"></span></div></div></div>
+          <p id="keyboard-help" class="keyboard-hint">HOLD <kbd>←</kbd> <kbd>→</kbd> TO MOVE · SPACE / ENTER TO DROP · <kbd>1</kbd>–<kbd>7</kbd> DROP DIRECTLY</p>
+          <p id="status" class="status" role="status" aria-live="polite">Red's turn. Pick a column.</p>
+        </div>
+        <aside class="player-card yellow-player"><span class="player-number">PLAYER 02</span><div class="sample-disc yellow" aria-hidden="true"></div><h3 id="yellow-name">Yellow</h3><p id="yellow-description">Worth the wait.</p><span id="yellow-status" class="turn-label">UP NEXT</span></aside>
+      </div>
+      <div class="match-bar"><p id="match-status" aria-live="polite"></p><button id="next-round" class="text-button" hidden>Next round</button></div>
+      <p class="iteration-note">Four in a row wins. Horizontal, vertical, or either diagonal.</p>
+      </div>
+      <div id="holding-hand" aria-hidden="true" hidden>
+        <svg viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffdbb2"/><stop offset=".45" stop-color="#df9c76"/><stop offset="1" stop-color="#a65e47"/></linearGradient>
+            <linearGradient id="sleeve" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#698396"/><stop offset="1" stop-color="#233c50"/></linearGradient>
+            <radialGradient id="chip-shine" cx="30%" cy="20%" r="90%"><stop stop-color="#fff" stop-opacity=".45"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient>
+          </defs>
+          <path d="M116 -15 L204 0 L184 70 L121 57Z" fill="url(#sleeve)" stroke="#203746" stroke-width="2"/>
+          <path d="M124 43 L180 59 L169 84 Q166 97 155 103 L119 132 L80 146 L43 135 Q29 130 33 117 L50 77 Q56 62 74 62 L109 68Z" fill="url(#skin)" stroke="#a56750" stroke-width="2"/>
+          <path d="M63 76 Q51 80 49 96 L43 125 Q42 138 54 140 Q65 140 68 128 L78 96" fill="url(#skin)" stroke="#b77558" stroke-width="2"/>
+          <path d="M84 78 Q72 80 70 98 L66 132 Q67 146 78 145 Q89 143 89 131 L96 97" fill="url(#skin)" stroke="#b77558" stroke-width="2"/>
+          <g class="held-chip"><circle cx="77" cy="161" r="34" fill="var(--edge)"/><circle cx="73" cy="156" r="34" fill="var(--disc)" stroke="var(--edge)" stroke-width="2"/><circle cx="73" cy="156" r="27" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3"/><circle cx="73" cy="156" r="33" fill="url(#chip-shine)"/></g>
+          <g class="held-chip"><defs><clipPath id="chip-art-crop"><circle cx="73" cy="156" r="32"/></clipPath></defs><g clip-path="url(#chip-art-crop)"><svg x="41" y="124" width="64" height="64" viewBox="0 0 100 100"><image id="held-chip-art" width="100" height="100" preserveAspectRatio="xMidYMid slice"/></svg></g></g>
+          <path d="M134 91 Q117 92 105 111 L81 139 Q73 150 83 156 Q93 162 104 149 L132 126 Q151 121 154 105" fill="url(#skin)" stroke="#a56750" stroke-width="2"/>
+          <path d="M86 141 Q94 140 99 146 L93 152 Q87 156 82 150Z" fill="#f2c6a6" opacity=".85"/>
+          <path d="M124 51 L178 66" fill="none" stroke="#aebec6" stroke-width="7"/>
+        </svg>
+      </div>
+    </section>
+  </main>
+  <dialog id="chip-dialog" aria-labelledby="chip-dialog-title">
+    <div class="studio-header"><div><p>THE CLASSROOM CLUB / CHIP STUDIO</p><h2 id="chip-dialog-title">Make your move. Your way.</h2></div><button id="save-chips" class="text-button">Done</button></div>
+    <div class="chip-editors">
+      <section class="chip-editor"><h3>Player 1 · Red</h3><div id="red-preview" class="studio-chip red" aria-label="Player 1 chip preview"></div><label>Chip color<input id="red-color" type="color" value="#d63e33"></label><label>Choose your design<select id="red-design"></select></label><label class="upload-label">Upload your chip image<input id="red-upload" type="file" accept="image/png,image/jpeg,image/webp"></label></section>
+      <section class="chip-editor"><h3>Player 2 · Yellow / Bot</h3><div id="yellow-preview" class="studio-chip yellow" aria-label="Player 2 chip preview"></div><label>Chip color<input id="yellow-color" type="color" value="#f1c937"></label><label>Choose your design<select id="yellow-design"></select></label><label class="upload-label">Upload your chip image<input id="yellow-upload" type="file" accept="image/png,image/jpeg,image/webp"></label></section>
+    </div>
+    <p id="chip-message" role="status">Pick a preset or add a PNG, JPG, or WebP under 5 MB. Uploads stay on your device for this session.</p>
+  </dialog>
+  <footer><span>YOUR CLASSROOM. YOUR NEXT MOVE.</span><span>CS 482 · MADE FOR TWO</span></footer>
+</body>
+</html>
