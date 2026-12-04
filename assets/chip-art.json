@@ -1,0 +1,9 @@
+{
+  "tool": "Built-in image_gen",
+  "asset": "chip-presets.png",
+  "grid": {
+    "columns": 3,
+    "rows": 2
+  },
+  "prompt": "Create a production-quality video game chip portrait sprite sheet. EXACT GRID: 3 columns and 2 rows of equally sized square cells, overall landscape 3:2 aspect ratio. Each cell fills its square with a polished detailed 3D illustrated character head/shoulders, centered face and hair fully inside central 75% of cell so it can be circle-cropped into a Connect Four chip. NO borders, NO lettering, NO text anywhere. Cell top left: recognizable LeBron James, Black male basketball star with close beard, short dark hair, purple/gold basketball jersey, confident expression, gold/purple background. Cell top middle: recognizable Lamar Jackson, Black male football quarterback, braided dark hair, purple football jersey, confident expression, electric purple background. Cell top right: Fortnite-inspired original blond athletic male battle royale hero, stylized 3D game rendering, olive tactical vest, vibrant cyan/purple background. Cell bottom left: classic Roblox Bacon Hair male blocky avatar, smiling cream yellow square face with black dot eyes and smile, chunky layered reddish brown bacon-strip hair, black jacket over blue shirt, cheerful orange background. Cell bottom middle: classic Roblox Bacon Hair female blocky avatar, smiling cream yellow square face with black dot eyes and smile, longer layered reddish brown bacon-strip hair framing both sides of face, pale blue top, cheerful pink/purple background. Cell bottom right: shiny gold star badge on midnight blue, no words. Strong expressive faces, clean lighting, vivid saturation, crisp details, consistent high-end stylized 3D collectible game art. This is a texture atlas for a browser board game; perfect grid alignment and separate characters in their own cells are essential."
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#795137"/><stop offset=".16" stop-color="#ac784d"/><stop offset=".65" stop-color="#c49460"/><stop offset="1" stop-color="#a77246"/></linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".1 .006" numOctaves="2" seed="12"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".15"/></feComponentTransfer><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <path d="M0 0h1200v600H0z" fill="url(#wood)"/>
+  <g fill="none" stroke="#573b28" stroke-width="2" opacity=".5">
+    <path d="M400 0 0 600M500 0 300 600M600 0v600M700 0 900 600M800 0l400 600"/>
+  </g>
+  <g fill="none" stroke="#e3b77f" stroke-width="1.5" opacity=".24">
+    <path d="M410 0 15 600M510 0 315 600M610 0 615 600M710 0 915 600M810 0 1215 600"/>
+    <path d="M450 0Q440 120 380 250T215 600M550 0Q530 160 540 280T465 600M650 0Q685 210 680 280T765 600M750 0Q790 180 840 300T1065 600"/>
+  </g>
+  <path d="M0 0h1200v600H0z" fill="#98663d" opacity=".4" filter="url(#grain)"/>
+</svg>
